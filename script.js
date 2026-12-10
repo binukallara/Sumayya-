@@ -1,0 +1,246 @@
+// ==========================================
+// 1. WEDDING CONFIGURATION (10 JANUARY 2027)
+// ==========================================
+const WEDDING_DATE = "2027-01-10T11:30:00";
+const EVENT_TITLE = "Dr. Sumayya Salim & Muhsin S. R Wedding";
+const EVENT_LOCATION = "Gago Convention Centre, Kadakkal, Kerala";
+
+// ==========================================
+// 2. PERSONALIZED GUEST NAME (?to=GuestName)
+// ==========================================
+const urlParams = new URLSearchParams(window.location.search);
+const guestParam = urlParams.get("to") || urlParams.get("guest");
+const guestName = guestParam ? guestParam.trim() : "";
+
+const coverGuestEl = document.getElementById("cover-guest-greeting");
+const insideGuestEl = document.getElementById("inside-guest-greeting");
+
+function updateGuestGreeting(lang) {
+  if (guestName) {
+    if (lang === "en") {
+      coverGuestEl.textContent = `Dear ${guestName} & Family`;
+      insideGuestEl.textContent = `Dear ${guestName} & Family,`;
+    } else {
+      coverGuestEl.textContent = `പ്രിയപ്പെട്ട ${guestName} & കുടുംബത്തിനും`;
+      insideGuestEl.textContent = `പ്രിയപ്പെട്ട ${guestName} & കുടുംബത്തിനും,`;
+    }
+  } else {
+    if (lang === "en") {
+      coverGuestEl.textContent = "Dear Guest & Family";
+      insideGuestEl.textContent = "Dear Guest & Family,";
+    } else {
+      coverGuestEl.textContent = "പ്രിയപ്പെട്ട അതിഥിക്കും കുടുംബത്തിനും";
+      insideGuestEl.textContent = "പ്രിയപ്പെട്ട അതിഥിക്കും കുടുംബത്തിനും,";
+    }
+  }
+}
+
+// ==========================================
+// 3. LANGUAGE SWITCHER (ENGLISH <-> MALAYALAM)
+// ==========================================
+const langToggleBtn = document.getElementById("lang-toggle");
+let currentLang = "en";
+updateGuestGreeting(currentLang);
+
+langToggleBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  currentLang = currentLang === "en" ? "ml" : "en";
+  
+  langToggleBtn.textContent = currentLang === "en" ? "മലയാളം" : "English";
+  document.body.className = currentLang === "en" ? "lang-en" : "lang-ml";
+  
+  const translatableElements = document.querySelectorAll("[data-en]");
+  translatableElements.forEach((el) => {
+    el.innerHTML = el.getAttribute(`data-${currentLang}`);
+  });
+
+  updateGuestGreeting(currentLang);
+});
+
+// ==========================================
+// 4. CURTAIN / ENVELOPE OPEN & MUSIC AUTOPLAY
+// ==========================================
+const envelopeOverlay = document.getElementById("envelope-overlay");
+const openCardBtn = document.getElementById("open-card-btn");
+const mainContent = document.getElementById("main-content");
+const bgMusic = document.getElementById("bg-music");
+const musicToggle = document.getElementById("music-toggle");
+const musicIcon = document.getElementById("music-icon");
+
+let isPlaying = false;
+
+openCardBtn.addEventListener("click", () => {
+  envelopeOverlay.classList.add("opened");
+  mainContent.classList.remove("hidden-content");
+  revealCards();
+
+  bgMusic.play().then(() => {
+    isPlaying = true;
+    musicToggle.classList.add("playing");
+    musicIcon.textContent = "🎶";
+  }).catch(() => {
+    isPlaying = false;
+  });
+});
+
+musicToggle.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (isPlaying) {
+    bgMusic.pause();
+    isPlaying = false;
+    musicToggle.classList.remove("playing");
+    musicIcon.textContent = "🔇";
+  } else {
+    bgMusic.play();
+    isPlaying = true;
+    musicToggle.classList.add("playing");
+    musicIcon.textContent = "🎶";
+  }
+});
+
+// ==========================================
+// 5. COUNTDOWN TIMER
+// ==========================================
+const targetTime = new Date(WEDDING_DATE).getTime();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const diff = targetTime - now;
+
+  if (diff <= 0) {
+    document.getElementById("countdown").innerHTML = 
+      "<p style='grid-column: span 4; font-family: Cormorant Garamond, serif; font-size: 22px; color: #9e5a68;'>Today is the Big Day! ✨</p>";
+    return;
+  }
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+  document.getElementById("days").textContent = String(days).padStart(2, "0");
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ==========================================
+// 6. GOOGLE CALENDAR, WHATSAPP SHARE & PRINT
+// ==========================================
+const calBtn = document.getElementById("calendar-btn");
+const startDateStr = WEDDING_DATE.replace(/[-:]/g, "");
+const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(EVENT_TITLE)}&dates=${startDateStr}/${startDateStr}&location=${encodeURIComponent(EVENT_LOCATION)}&details=${encodeURIComponent("Nikah: 11:30 AM - 12:00 Noon at Gago Convention Centre, Kadakkal")}`;
+calBtn.href = googleCalUrl;
+
+document.getElementById("share-btn").addEventListener("click", () => {
+  const shareText = currentLang === "en"
+    ? `You are cordially invited to the wedding of Dr. Sumayya Salim & Muhsin S. R on Sunday, 10th January 2027 at Gago Convention Centre, Kadakkal! 💐✨\nView Invitation: ${window.location.href}`
+    : `ഡോ. സുമയ്യ സലീമും മുഹ്‌സിൻ. എസ്. ആറും തമ്മിലുള്ള വിവാഹത്തിലേക്ക് (2027 ജനുവരി 10, ഞായറാഴ്ച - ഗാഗോ കൺവെൻഷൻ സെന്റർ, കടയ്ക്കൽ) സാദരം ക്ഷണിച്ചുകൊള്ളുന്നു! 💐✨\nക്ഷണക്കത്ത് കാണാൻ: ${window.location.href}`;
+  window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, "_blank");
+});
+
+document.getElementById("print-btn").addEventListener("click", () => {
+  window.print();
+});
+
+// ==========================================
+// 7. INTERACTIVE TOUCH SPARKLES & HEARTS
+// ==========================================
+const touchSymbols = ["✨", "💖", "🌸", "💫"];
+
+document.addEventListener("click", (e) => {
+  for (let i = 0; i < 4; i++) {
+    const particle = document.createElement("span");
+    particle.className = "touch-particle";
+    particle.textContent = touchSymbols[Math.floor(Math.random() * touchSymbols.length)];
+    particle.style.left = `${e.clientX}px`;
+    particle.style.top = `${e.clientY}px`;
+    
+    const tx = (Math.random() - 0.5) * 90;
+    const ty = -Math.random() * 70 - 20;
+    particle.style.setProperty("--tx", `${tx}px`);
+    particle.style.setProperty("--ty", `${ty}px`);
+    
+    document.body.appendChild(particle);
+    setTimeout(() => particle.remove(), 1100);
+  }
+});
+
+// ==========================================
+// 8. SCROLL REVEAL & FALLING PETALS
+// ==========================================
+function revealCards() {
+  const cards = document.querySelectorAll(".fade-in");
+  cards.forEach((card, index) => {
+    setTimeout(() => {
+      card.classList.add("visible");
+    }, index * 200);
+  });
+}
+
+const canvas = document.getElementById("petals-canvas");
+const ctx = canvas.getContext("2d");
+
+let width = (canvas.width = window.innerWidth);
+let height = (canvas.height = window.innerHeight);
+
+window.addEventListener("resize", () => {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+});
+
+const particles = [];
+const particleCount = 35;
+
+for (let i = 0; i < particleCount; i++) {
+  particles.push({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    size: Math.random() * 6 + 3,
+    speedY: Math.random() * 1.2 + 0.5,
+    speedX: Math.random() * 0.8 - 0.4,
+    angle: Math.random() * 360,
+    spin: Math.random() * 2 - 1,
+    isGold: Math.random() > 0.65
+  });
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, width, height);
+
+  particles.forEach((p) => {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate((p.angle * Math.PI) / 180);
+
+    if (p.isGold) {
+      ctx.fillStyle = "rgba(212, 175, 55, 0.75)";
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = "rgba(232, 165, 178, 0.65)";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size, p.size * 0.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+
+    p.y += p.speedY;
+    p.x += p.speedX + Math.sin(p.y * 0.01) * 0.4;
+    p.angle += p.spin;
+
+    if (p.y > height) {
+      p.y = -10;
+      p.x = Math.random() * width;
+    }
+  });
+
+  requestAnimationFrame(drawParticles);
+}
+
+drawParticles();
