@@ -23,29 +23,36 @@ body {
   position: relative;
 }
 
-/* Malayalam Typography Adjustments */
+/* Malayalam Typography Adjustments (Calligraphy & Soft Style) */
 body.lang-ml {
-  font-family: 'Manjari', sans-serif;
+  font-family: 'Gayathri', sans-serif;
+  font-size: 16px;
 }
 
 body.lang-ml .script-name,
 body.lang-ml .envelope-names {
-  font-family: 'Noto Serif Malayalam', serif;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.4;
+  font-family: 'Chilanka', cursive;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.5px;
 }
 
 body.lang-ml .section-title {
-  font-family: 'Noto Serif Malayalam', serif;
-  font-size: 22px;
+  font-family: 'Chilanka', cursive;
+  font-size: 25px;
 }
 
 body.lang-ml .bismillah,
 body.lang-ml .invite-text,
-body.lang-ml .highlight-text {
-  font-family: 'Noto Serif Malayalam', serif;
-  line-height: 1.7;
+body.lang-ml .highlight-text,
+body.lang-ml .inside-guest-banner,
+body.lang-ml .parents-names,
+body.lang-ml .groom-parents,
+body.lang-ml .qr-info h4,
+body.lang-ml .footer-quote {
+  font-family: 'Gayathri', sans-serif;
+  line-height: 1.65;
 }
 
 /* Falling Petals Canvas */
@@ -89,8 +96,8 @@ body.lang-ml .highlight-text {
   background: rgba(255, 255, 255, 0.94);
   color: var(--deep-rose);
   border: 1.5px solid var(--gold);
-  font-family: 'Manjari', 'Montserrat', sans-serif;
-  font-size: 13px;
+  font-family: 'Gayathri', 'Montserrat', sans-serif;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   z-index: 1000;
@@ -211,7 +218,7 @@ body.lang-ml .highlight-text {
   color: var(--deep-rose);
   padding: 6px 18px;
   border-radius: 50px;
-  font-family: 'Cormorant Garamond', 'Noto Serif Malayalam', serif;
+  font-family: 'Cormorant Garamond', 'Gayathri', serif;
   font-size: 18px;
   font-weight: 700;
   margin-bottom: 16px;
@@ -258,7 +265,7 @@ body.lang-ml .highlight-text {
 }
 
 .wax-seal .tap-text {
-  font-family: 'Cormorant Garamond', 'Manjari', serif;
+  font-family: 'Cormorant Garamond', 'Gayathri', serif;
   font-weight: 700;
   font-size: 12px;
   letter-spacing: 1px;
@@ -334,7 +341,7 @@ body.lang-ml .highlight-text {
 }
 
 .inside-guest-banner {
-  font-family: 'Cormorant Garamond', 'Noto Serif Malayalam', serif;
+  font-family: 'Cormorant Garamond', 'Gayathri', serif;
   font-size: 21px;
   font-weight: 700;
   color: var(--gold);
@@ -350,7 +357,7 @@ body.lang-ml .highlight-text {
 }
 
 .parents-names {
-  font-family: 'Cormorant Garamond', 'Noto Serif Malayalam', serif;
+  font-family: 'Cormorant Garamond', 'Gayathri', serif;
   font-size: 19px;
   font-weight: 700;
   color: var(--text-dark);
@@ -397,7 +404,7 @@ body.lang-ml .highlight-text {
 }
 
 .ml-sub-verb {
-  font-family: 'Cormorant Garamond', 'Manjari', serif;
+  font-family: 'Cormorant Garamond', 'Gayathri', serif;
   font-size: 18px;
   color: var(--gold);
   font-weight: 600;
@@ -413,7 +420,7 @@ body.lang-ml .highlight-text {
 }
 
 .groom-parents {
-  font-family: 'Cormorant Garamond', 'Noto Serif Malayalam', serif;
+  font-family: 'Cormorant Garamond', 'Gayathri', serif;
   font-size: 17px;
   font-weight: 700;
   color: var(--text-dark);
@@ -626,7 +633,7 @@ body.lang-ml .highlight-text {
 }
 
 .qr-info h4 {
-  font-family: 'Cormorant Garamond', 'Noto Serif Malayalam', serif;
+  font-family: 'Cormorant Garamond', 'Gayathri', serif;
   font-size: 18px;
   color: var(--deep-rose);
   margin-bottom: 4px;
@@ -645,7 +652,7 @@ body.lang-ml .highlight-text {
 }
 
 .footer-quote {
-  font-family: 'Cormorant Garamond', 'Noto Serif Malayalam', serif;
+  font-family: 'Cormorant Garamond', 'Gayathri', serif;
   font-style: italic;
   font-size: 18px;
   color: var(--deep-rose);
